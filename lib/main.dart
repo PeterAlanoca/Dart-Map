@@ -13,7 +13,6 @@ final String _currentEnv = 'assets/$envFileName';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  print("naty $_currentEnv");
   await dotenv.load(fileName: _currentEnv);
   runApp(const MyApp());
 }

@@ -60,9 +60,8 @@ flutter:
   uses-material-design: true
 
   assets:
-      - .env
-      - .env.prod
-      - .env.dev
+      - assets/.env.prod
+      - assets/.env.dev
 
   # To add assets to your application, add an assets section, like this:
   # assets:

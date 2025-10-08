@@ -2,9 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+const String envFileName = String.fromEnvironment(
+  "ENV_FILE_NAME",
+  defaultValue: '.env.dev',
+);
+
+// 2. La ruta completa del archivo, ahora es dinamica
+// Asumimos que todos los archivos .env, estan en 'assets:'
+final String _currentEnv = 'assets/$envFileName';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: ".env.dev");
+  print("naty $_currentEnv");
+  await dotenv.load(fileName: _currentEnv);
   runApp(const MyApp());
 }
 
@@ -32,8 +42,11 @@ class _MapaPageState extends State<MapaPage> {
   late GoogleMapController mapController;
   int _markerCounter = 0; 
 
-  static const CameraPosition _initialPosition = CameraPosition(
-    target: LatLng(-14.270126, -72.701002), 
+  final double cameraLat = double.tryParse(dotenv.env['CAMERA_LATITUDE'] ?? '') ?? 0;
+  final double cameraLng = double.tryParse(dotenv.env['CAMERA_LONGITUDE'] ?? '') ?? 0;
+
+  late final CameraPosition _initialPosition = CameraPosition(
+    target: LatLng(cameraLat, cameraLng),
     zoom: 5,
   );
 
